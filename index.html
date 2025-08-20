@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistem Manajemen Produk</title>
+    <style>
+      body {
+        font-family: "Arial", sans-serif;
+        background-color: #f0f2f5;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+      }
+      .container {
+        background-color: #ffffff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 600px;
+        box-sizing: border-box;
+        text-align: center;
+      }
+      h1 {
+        color: #333;
+        margin-bottom: 20px;
+      }
+      form {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 30px;
+      }
+      form input {
+        flex-grow: 1;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 16px;
+        transition: all 0.3s ease;
+      }
+      form input:focus {
+        border-color: #007bff;
+        outline: none;
+        box-shadow: 0 0 5px rgba(0, 123, 255, 0.2);
+      }
+      #submit-btn {
+        padding: 12px 20px;
+        background-color: #007bff;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: bold;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+      }
+      #submit-btn:hover {
+        background-color: #0056b3;
+        transform: translateY(-2px);
+      }
+      .product-list-container {
+        text-align: left;
+      }
+      #product-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      #product-list li {
+        background-color: #f9f9f9;
+        border: 1px solid #eee;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        transition: transform 0.2s ease;
+      }
+      #product-list li:hover {
+        transform: translateX(5px);
+      }
+      .product-info {
+        flex-grow: 1;
+      }
+      .product-info h3 {
+        margin: 0;
+        color: #333;
+        font-size: 18px;
+      }
+      .product-info p {
+        margin: 5px 0 0;
+        color: #666;
+        font-size: 14px;
+      }
+      .actions button {
+        margin-left: 8px;
+        padding: 8px 12px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: bold;
+        transition: background-color 0.3s ease;
+      }
+      .edit-btn {
+        background-color: #ffc107;
+        color: #333;
+      }
+      .edit-btn:hover {
+        background-color: #e0a800;
+      }
+      .delete-btn {
+        background-color: #dc3545;
+        color: #fff;
+      }
+      .delete-btn:hover {
+        background-color: #c82333;
+      }
+      /* Animasi untuk console.log */
+      .console-animation {
+        animation: pulse 1s infinite;
+      }
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Manajemen Produk</h1>
+      <form id="product-form">
+        <input
+          type="text"
+          id="product-name"
+          placeholder="Nama Produk"
+          required
+        />
+        <input type="number" id="product-price" placeholder="Harga" required />
+        <button type="submit" id="submit-btn">Tambah Produk</button>
+      </form>
+      <div class="product-list-container">
+        <h2>Daftar Produk</h2>
+        <ul id="product-list"></ul>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
